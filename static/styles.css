@@ -24,7 +24,7 @@ h2{margin:0;font-size:38px;line-height:1.15;text-wrap:balance}
 header{background:var(--white);border-bottom:1px solid var(--line)}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px}
-.logo{width:32px;height:32px;border-radius:8px;background:repeating-conic-gradient(var(--navy) 0 25%,var(--accent) 0 50%) 0 0/16px 16px}
+.logo{width:34px;height:34px;flex:0 0 auto;background:url(/static/logo.svg) center/contain no-repeat}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px;font-weight:500}
 nav a{text-decoration:none}
 nav .btn{padding:12px 18px;font-size:15px;font-weight:600}
@@ -114,7 +114,7 @@ nav a:not(.btn){position:relative}
 nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--accent);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 nav a:not(.btn):hover::after,nav a.active::after{transform:scaleX(1)}
 .logo{transition:transform .6s var(--spring)}
-.brand:hover .logo{transform:rotate(90deg)}
+.brand:hover .logo{transform:translateY(-2px) rotate(-6deg)}
 
 /* buttons */
 .btn{transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
