@@ -202,3 +202,70 @@ details[open] summary::after{transform:rotate(180deg)}
   .tickmark circle,.tickmark path{stroke-dashoffset:0}
 }
 html,body{overflow-x:clip}
+
+/* ================= Hero: scroll to fix the mistakes =================
+   Two copies of the same page of working sit behind the hero: a messy one
+   full of wrong answers, and a neat one with the right answers. app.js sets
+   --p (0 to 1) from the scroll position, and the neat copy wipes in from the
+   left behind an amber line. On big screens the hero holds still while that
+   happens; on phones it plays as the hero scrolls away. */
+.hero-scene{position:relative}
+.hero-stage{position:relative;overflow:hidden;--p:0}
+.hero-stage>.hero{position:relative;z-index:1}
+.paper{position:absolute;inset:0;z-index:0;pointer-events:none;user-select:none}
+.layer{position:absolute;inset:0}
+.layer.messy{background:
+  linear-gradient(rgba(60,90,170,.075) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,rgba(60,90,170,.075) 1px,transparent 1px) 0 0/28px 28px,
+  #EDEAE2}
+.layer.clean{background:
+  linear-gradient(rgba(60,90,170,.06) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,rgba(60,90,170,.06) 1px,transparent 1px) 0 0/28px 28px,
+  var(--bg);
+  clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0)}
+/* soft light patch so the headline always reads clearly */
+.paper::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 52% at 32% 52%,rgba(246,247,251,.92) 30%,rgba(246,247,251,0) 75%)}
+.smudge{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:calc(var(--s) * .6);border-radius:50%;background:radial-gradient(closest-side,rgba(90,80,60,.13),rgba(90,80,60,0));transform:translate(-50%,-50%) rotate(-14deg)}
+.frag,.stamp{position:absolute;left:var(--x);top:var(--y);white-space:nowrap;transform:rotate(var(--r,0deg))}
+.messy .frag{font-family:Caveat,"Comic Sans MS",cursive;font-weight:600;font-size:30px;line-height:1;color:#596070}
+.messy del{text-decoration:line-through wavy rgba(214,69,69,.8);text-decoration-thickness:2px;color:#8A909C}
+.messy .x{color:#D64545;font-size:28px;margin-left:4px}
+.clean .frag{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:21px;line-height:30px;color:var(--navy);display:flex;align-items:center}
+.ok{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:10px;border-radius:50%;background:var(--accent);color:var(--navy);font-style:normal;font-size:14px;font-weight:700;transform:scale(0);transition:transform .45s var(--spring)}
+.clean .frag.done .ok{transform:scale(1)}
+.messy .stamp{font-family:Caveat,cursive;font-weight:600;font-size:32px;line-height:1;color:#D64545;border:3px solid #D64545;border-radius:50%;padding:10px 18px}
+.clean .stamp{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;color:var(--white);background:var(--navy);border-radius:12px;padding:12px 16px;box-shadow:0 0 0 4px var(--accent)}
+/* the amber line that does the fixing */
+.wiper{position:absolute;top:0;bottom:0;left:calc(var(--p) * 100%);width:3px;margin-left:-1.5px;background:var(--accent);box-shadow:0 0 18px 3px rgba(245,183,0,.5);opacity:0;transition:opacity .3s var(--ease)}
+.wiper::before{content:"";position:absolute;top:0;bottom:0;right:3px;width:140px;background:linear-gradient(90deg,rgba(245,183,0,0),rgba(245,183,0,.16))}
+.wiping .wiper{opacity:1}
+.scrollhint{position:absolute;left:50%;bottom:20px;z-index:1;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:calc(1 - var(--p) * 5);pointer-events:none}
+.chev{width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:nudge 1.6s var(--ease) infinite}
+@keyframes nudge{0%,100%{translate:0 -2px}50%{translate:0 4px}}
+
+/* big screens: the hero holds still while you scroll through the fix */
+@media (min-width:900px) and (min-height:640px){
+  .js .hero-scene.pin{height:calc(185vh - var(--hh,68px))}
+  .js .hero-scene.pin .hero-stage{position:sticky;top:var(--hh,68px);height:calc(100vh - var(--hh,68px));display:flex;align-items:center}
+  .js .hero-scene.pin .hero{width:100%;padding-top:40px;padding-bottom:56px}
+  .js .hero-scene.pin .scrollhint{display:flex}
+}
+@media (max-width:1180px){.frag.f-opt{display:none}}
+@media (max-width:899px){
+  .paper::after{display:none}
+  .messy .frag{font-size:24px}
+  .clean .frag{font-size:16px}
+  .ok{width:22px;height:22px;font-size:12px;margin-left:8px}
+  .messy .stamp{font-size:24px;padding:6px 12px}
+  .clean .stamp{font-size:15px;padding:8px 12px}
+  .f-tr{display:none}
+  .f-br{left:auto;right:3%;top:auto;bottom:22px}
+  .f-bl{top:auto;bottom:64px}
+  .hero-stage>.hero{padding-bottom:116px}
+  .stamp{left:auto;right:4%}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-stage{--p:1!important}
+  .ok{transform:scale(1)}
+  .wiper,.scrollhint{display:none!important}
+}

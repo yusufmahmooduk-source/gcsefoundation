@@ -36,9 +36,9 @@
       if (extra) el.classList.add(extra);
     });
   }
-  mark('main section:not(.hero) h2');
-  mark('main section:not(.hero) .lead');
-  mark('main section:not(.hero) .kicker');
+  mark('main section:not(.hero-scene) h2');
+  mark('main section:not(.hero-scene) .lead');
+  mark('main section:not(.hero-scene) .kicker');
   mark('.mc ul, .mc .small');
   mark('.formcard', 'reveal-right');
   mark('.pricecard', 'reveal-right');
@@ -83,6 +83,55 @@
     revealed.forEach(function (el) { io.observe(el); });
   } else {
     revealed.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- hero: scroll to fix the mistakes ----------
+     Turns the scroll position into --p (0 = all wrong, 1 = all fixed).
+     The CSS does the drawing; this only measures and sets one number. */
+  var scene = document.querySelector('.hero-scene');
+  var stage = scene && scene.querySelector('.hero-stage');
+  if (stage) {
+    var heroContent = stage.querySelector('.hero');
+    var fixes = Array.prototype.slice.call(stage.querySelectorAll('.clean .frag'));
+    var pinQuery = window.matchMedia('(min-width: 900px) and (min-height: 640px)');
+    var hh = 0, heroTicking = false;
+
+    var layoutHero = function () {
+      hh = header ? header.offsetHeight : 0;
+      scene.style.setProperty('--hh', hh + 'px');
+      scene.classList.toggle('pin', !reduceMotion && pinQuery.matches);
+      // if the hero is too tall to hold still on this screen, let it scroll normally
+      if (scene.classList.contains('pin') && heroContent.offsetHeight > stage.clientHeight) {
+        scene.classList.remove('pin');
+      }
+      // where each answer's tick sits, as a share of the width (the line reaches it at that --p)
+      var w = stage.clientWidth || 1;
+      fixes.forEach(function (f) { f._at = (f.offsetLeft + f.offsetWidth) / w; });
+      updateHero();
+    };
+
+    var updateHero = function () {
+      heroTicking = false;
+      if (reduceMotion) { fixes.forEach(function (f) { f.classList.add('done'); }); return; }
+      var r = scene.getBoundingClientRect();
+      var pinned = scene.classList.contains('pin');
+      // pinned: finish the fix a little before the hero lets go, so the clean page rests for a moment
+      var distance = pinned ? (scene.offsetHeight - stage.offsetHeight) * 0.85 : scene.offsetHeight * 0.6;
+      var p = distance > 0 ? (hh - r.top) / distance : 1;
+      p = Math.max(0, Math.min(1, p));
+      stage.style.setProperty('--p', p.toFixed(4));
+      stage.classList.toggle('wiping', p > 0.002 && p < 0.998);
+      fixes.forEach(function (f) { f.classList.toggle('done', p >= f._at); });
+    };
+
+    window.addEventListener('scroll', function () {
+      if (heroTicking) return;
+      heroTicking = true;
+      requestAnimationFrame(updateHero);
+    }, { passive: true });
+    window.addEventListener('resize', layoutHero);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutHero);
+    layoutHero();
   }
 
   /* ---------- sign-up form ---------- */
