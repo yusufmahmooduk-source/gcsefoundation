@@ -270,6 +270,11 @@ html,body{overflow-x:clip}
   .f-bl{top:auto;bottom:64px}
   .hero-stage>.hero{padding-bottom:116px}
   .stamp{left:auto;right:4%}
+  /* keep the top scribbles in their own strip above the kicker: percentages of
+     the tall phone hero pushed them down onto the text */
+  .hero-stage>.hero{padding-top:84px}
+  .f1{--y:20px}
+  .stamp{--y:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .hero-stage{--p:1!important}
