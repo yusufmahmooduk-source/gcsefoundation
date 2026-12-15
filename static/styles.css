@@ -276,3 +276,20 @@ html,body{overflow-x:clip}
   .ok{transform:scale(1)}
   .wiper,.scrollhint{display:none!important}
 }
+
+/* booklets */
+.bookgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px;margin:32px 0 36px}
+.book{margin:0}
+.book img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);box-shadow:0 6px 16px rgba(20,33,61,.10);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.book:hover img{transform:translateY(-4px) rotate(-1deg);box-shadow:0 14px 28px rgba(20,33,61,.18)}
+.book figcaption{margin-top:10px;font-size:14px;line-height:1.35;color:var(--muted)}
+.book figcaption b{display:inline-block;min-width:22px;margin-right:6px;padding:1px 6px;border-radius:6px;background:var(--navy);color:var(--white);font-size:12px;text-align:center}
+.sample{display:flex;gap:32px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px}
+.sample img{flex:0 0 auto;width:200px;height:auto;border-radius:6px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(20,33,61,.14);transform:rotate(-2deg)}
+.sample h3{margin:0 0 8px;font-size:24px}
+.sample p{margin:0 0 18px;color:var(--muted)}
+.sample .small{margin-top:12px}
+@media (max-width:900px){.bookgrid{gap:18px 12px}.book figcaption{font-size:13px}}
+@media (max-width:700px){.bookgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 2px 14px;margin-left:-4px;margin-right:-4px;-webkit-overflow-scrolling:touch}.book{flex:0 0 40%;scroll-snap-align:start}}
+@media (max-width:640px){.sample{flex-direction:column;align-items:stretch;padding:22px}.sample img{width:62%;margin:0 auto 4px}.sample .btn{width:100%}}
+@media (max-width:600px){nav{gap:16px}nav a[href="#how"],nav a[href="#faq"]{display:none}}

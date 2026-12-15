@@ -43,9 +43,10 @@
   mark('.formcard', 'reveal-right');
   mark('.pricecard', 'reveal-right');
   mark('.photo', 'reveal-left');
+  mark('.sample');
   mark('.cta');
   // groups: each child waits a little longer than the one before
-  document.querySelectorAll('.grid, .faq').forEach(function (group) {
+  document.querySelectorAll('.grid, .faq, .bookgrid').forEach(function (group) {
     var kids = group.querySelectorAll('.fact, .card, details');
     kids.forEach(function (el, i) {
       el.classList.add('reveal');
