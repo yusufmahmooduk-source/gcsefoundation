@@ -1,4 +1,4 @@
-# MathMind Academy: GCSE Foundation maths site
+# MathMind: GCSE Foundation maths site
 
 Sales page with a free masterclass sign-up form. Sign-ups are saved to Postgres.
 

@@ -1,4 +1,4 @@
-"""MathMind Academy website: serves the sales page and saves masterclass sign-ups.
+"""MathMind website: serves the sales page and saves masterclass sign-ups.
 
 Storage: Postgres when DATABASE_URL is set (Railway), otherwise a local SQLite
 file for testing. Sign-ups can be downloaded as CSV from /admin/signups.csv,
