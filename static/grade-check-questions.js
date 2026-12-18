@@ -38,6 +38,130 @@
     "<tr><td>0</td><td>4</td></tr><tr><td>1</td><td>7</td></tr><tr><td>2</td><td>5</td></tr>" +
     "<tr><td>3</td><td>3</td></tr><tr><td>4</td><td>1</td></tr></tbody></table>";
 
+  /* ---------- diagram helpers ---------- */
+  var INK = 'fill="none" stroke="#14213D" stroke-width="2"';
+  var THIN = 'fill="none" stroke="#14213D" stroke-width="1.5"';
+
+  function fig(viewBox, label, inner, accurate) {
+    return '<svg class="gc-fig" viewBox="' + viewBox + '" role="img" aria-label="' + label + '">' + inner + "</svg>" +
+      (accurate ? "" : NOTE);
+  }
+  function t(x, y, text, cls) {
+    return '<text x="' + x + '" y="' + y + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + text + "</text>";
+  }
+  // Small arc marking an angle at (cx, cy) between two directions (degrees, y downwards).
+  function angleArc(cx, cy, r, from, to) {
+    var rad = Math.PI / 180;
+    var x1 = cx + r * Math.cos(from * rad), y1 = cy + r * Math.sin(from * rad);
+    var x2 = cx + r * Math.cos(to * rad), y2 = cy + r * Math.sin(to * rad);
+    return '<path d="M' + x1.toFixed(1) + "," + y1.toFixed(1) + " A" + r + "," + r + " 0 0 1 " +
+      x2.toFixed(1) + "," + y2.toFixed(1) + '" ' + THIN + "/>";
+  }
+  // Cylinder with its top ellipse centred on (cx, top).
+  function cylinder(cx, top, rx, h) {
+    var ry = Math.round(rx / 4), l = cx - rx, r = cx + rx, b = top + h;
+    return '<ellipse cx="' + cx + '" cy="' + top + '" rx="' + rx + '" ry="' + ry + '" ' + INK + "/>" +
+      '<line x1="' + l + '" y1="' + top + '" x2="' + l + '" y2="' + b + '" ' + INK + "/>" +
+      '<line x1="' + r + '" y1="' + top + '" x2="' + r + '" y2="' + b + '" ' + INK + "/>" +
+      '<path d="M' + l + "," + b + " A" + rx + "," + ry + " 0 0 0 " + r + "," + b + '" ' + INK + "/>" +
+      '<path d="M' + l + "," + b + " A" + rx + "," + ry + " 0 0 1 " + r + "," + b + '" ' + THIN + ' stroke-dasharray="5 4"/>';
+  }
+  // Probability tree: two stages, labels for each branch and each end.
+  function tree(stage1, stage2, p1, p2top, p2bottom, ends1, ends2) {
+    var root = [20, 105], mid = [[120, 55], [120, 155]], s = "";
+    var leaves = [[290, 30], [290, 80], [290, 130], [290, 180]];
+    s += t(85, 16, stage1, "gc-head") + t(240, 16, stage2, "gc-head");
+    mid.forEach(function (m, i) {
+      s += '<line x1="' + root[0] + '" y1="' + root[1] + '" x2="' + m[0] + '" y2="' + m[1] + '" ' + INK + "/>";
+      s += t(m[0] + 6, m[1] + 5, ends1[i]);
+      s += t(58, i === 0 ? 72 : 148, p1[i]);
+    });
+    leaves.forEach(function (lf, i) {
+      var m = mid[i < 2 ? 0 : 1], pr = (i < 2 ? p2top : p2bottom)[i % 2];
+      s += '<line x1="' + (m[0] + 62) + '" y1="' + m[1] + '" x2="' + lf[0] + '" y2="' + lf[1] + '" ' + INK + "/>";
+      s += t(lf[0] + 6, lf[1] + 5, ends2[i % 2]);
+      s += t(226, (m[1] + lf[1]) / 2 + (i % 2 === 0 ? -6 : 16), pr);
+    });
+    return s;
+  }
+  // Triangle with two given sides and the angle between them at the bottom left.
+  function sasTriangle(sideA, sideB, angle, third, label) {
+    return fig("0 0 300 180", label,
+      '<polygon points="40,150 270,150 165,50" ' + INK + "/>" + angleArc(40, 150, 30, -38, 0) +
+      t(75, 144, angle) + t(140, 170, sideA) + t(62, 92, sideB) + (third ? t(222, 95, third) : ""));
+  }
+
+  var AREA_TRI_FIG = fig("0 0 280 180", "Triangle with a base of 10 cm and a perpendicular height of 6 cm shown by a dashed line.",
+    '<polygon points="30,150 250,150 170,40" ' + INK + "/>" +
+    '<line x1="170" y1="40" x2="170" y2="150" ' + THIN + ' stroke-dasharray="5 4"/>' +
+    '<polyline points="170,138 182,138 182,150" ' + THIN + "/>" +
+    t(126, 100, "6 cm") + t(118, 170, "10 cm"));
+
+  var ANGLES_TRI_FIG = fig("0 0 280 175", "Triangle with angles marked x, 2x and 3x.",
+    '<polygon points="30,150 250,150 115,35" ' + INK + "/>" +
+    t(52, 143, "x") + t(212, 143, "2x") + t(106, 70, "3x"));
+
+  var POND_FIG = fig("0 0 280 170", "Circle with a diameter of 6 m drawn across the middle.",
+    '<circle cx="140" cy="85" r="68" ' + INK + "/>" +
+    '<line x1="72" y1="85" x2="208" y2="85" ' + THIN + "/>" +
+    '<circle cx="140" cy="85" r="3" fill="#14213D"/>' + t(124, 76, "6 m"));
+
+  var CYLINDER_FIG = fig("0 0 280 180", "Cylinder with a radius of 4 cm and a height of 10 cm.",
+    cylinder(130, 40, 60, 110) +
+    '<line x1="130" y1="40" x2="190" y2="40" ' + THIN + "/>" +
+    '<circle cx="130" cy="40" r="2.5" fill="#14213D"/>' +
+    t(142, 14, "4 cm") + '<line x1="160" y1="19" x2="160" y2="38" ' + THIN + "/>" + t(200, 102, "10 cm"));
+
+  var RAIN_TREE_FIG = fig("0 0 370 200", "Probability tree. Monday: rain 0.3, no rain 0.7. Tuesday, on each branch: rain 0.4, no rain 0.6.",
+    tree("Monday", "Tuesday", ["0.3", "0.7"], ["0.4", "0.6"], ["0.4", "0.6"], ["Rain", "No rain"], ["Rain", "No rain"]), true);
+
+  var COUNTERS_TREE_FIG = fig("0 0 370 200", "Probability tree for two counters taken without replacement. First counter: red 5/8, green 3/8. The second counter branches are left for you to fill in.",
+    tree("1st counter", "2nd counter", ["5/8", "3/8"], ["…", "…"], ["…", "…"], ["Red", "Green"], ["Red", "Green"]), true);
+
+  var SIMILAR_CYL_FIG = fig("0 0 320 190", "Two similar cylinders. Cylinder A has a height of 6 cm and a volume of 160 cubic centimetres. Cylinder B has a height of 9 cm.",
+    cylinder(75, 70, 32, 70) + cylinder(225, 30, 48, 110) +
+    t(68, 50, "A") + t(218, 12, "B") +
+    t(112, 110, "6 cm") + t(278, 90, "9 cm") +
+    t(40, 182, "160 cm³") + t(198, 182, "? cm³"));
+
+  var SINE_TRI_FIG = fig("0 0 300 180", "Triangle PQR. PQ is 9 cm along the bottom. Angle QPR is 71 degrees and angle PRQ is 52 degrees.",
+    '<polygon points="40,150 260,150 100,35" ' + INK + "/>" +
+    angleArc(40, 150, 26, -62, 0) + angleArc(100, 35, 26, 62, 120) +
+    t(24, 166, "P") + t(264, 166, "Q") + t(94, 26, "R") +
+    t(72, 140, "71°") + t(92, 82, "52°") + t(140, 170, "9 cm"));
+
+  var COS_TRI_FIG = sasTriangle("11 cm", "8 cm", "40°", "x cm",
+    "Triangle with sides of 8 cm and 11 cm and an angle of 40 degrees between them. The third side is x cm.");
+
+  var AREA_SIN_FIG = sasTriangle("10 cm", "7 cm", "35°", "",
+    "Triangle with sides of 7 cm and 10 cm and an angle of 35 degrees between them.");
+
+  var CIRCLE_THEOREM_FIG = fig("0 0 280 190", "Circle with centre O. A and C are on the circle below O, and angle AOC is 130 degrees. B is on the circle at the top, joined to A and C.",
+    '<circle cx="140" cy="95" r="70" ' + INK + "/>" +
+    '<polyline points="76.6,124.6 140,95 203.4,124.6" ' + INK + "/>" +
+    '<polyline points="76.6,124.6 140,25 203.4,124.6" ' + INK + "/>" +
+    '<circle cx="140" cy="95" r="2.5" fill="#14213D"/>' +
+    angleArc(140, 95, 18, 25, 155) +
+    t(58, 138, "A") + t(208, 138, "C") + t(134, 17, "B") + t(146, 92, "O") + t(124, 132, "130°"));
+
+  var TANGENT_FIG = fig("0 0 300 225", "Graph of the circle x squared plus y squared equals 20, centred on the origin, with the point (4, 2) marked on it.",
+    '<line x1="20" y1="112" x2="285" y2="112" ' + THIN + "/>" +
+    '<line x1="150" y1="215" x2="150" y2="10" ' + THIN + "/>" +
+    '<circle cx="150" cy="112" r="80.5" ' + INK + "/>" +
+    '<circle cx="222" cy="76" r="4" fill="#14213D"/>' +
+    t(278, 128, "x") + t(156, 18, "y") + t(136, 128, "O") + t(228, 68, "(4, 2)"), true);
+
+  var TURNING_FIG = (function () {
+    var pts = [];
+    for (var x = 0; x <= 8.001; x += 0.25) pts.push((40 + 25 * x).toFixed(1) + "," + (200 - 7 * (x * x - 8 * x + 21)).toFixed(1));
+    return fig("0 0 290 220", "Sketch of the curve y equals x squared minus 8x plus 21. It is a U-shaped curve with its lowest point, the turning point T, above the x-axis.",
+      '<line x1="40" y1="200" x2="275" y2="200" ' + THIN + "/>" +
+      '<line x1="40" y1="212" x2="40" y2="30" ' + THIN + "/>" +
+      '<polyline points="' + pts.join(" ") + '" ' + INK + "/>" +
+      '<circle cx="140" cy="165" r="4" fill="#14213D"/>' +
+      t(268, 216, "x") + t(26, 38, "y") + t(26, 216, "O") + t(133, 186, "T") + t(95, 40, "y = x² − 8x + 21"), true);
+  })();
+
   var FOUNDATION_ONLY = [
     // Grade 1
     { g: 1, topic: "Place value", marks: 1, calc: false, type: "mc",
@@ -82,7 +206,7 @@
       a: "0.06, 0.6, 62%, 5/8", w: ["0.06, 0.6, 5/8, 62%", "0.6, 0.06, 62%, 5/8", "5/8, 62%, 0.6, 0.06"],
       why: "As decimals: 0.6, 0.625, 0.62 and 0.06. In order: 0.06, 0.6, 0.62, 0.625." },
     { g: 2, topic: "Area", marks: 2, calc: false, type: "num",
-      q: "A triangle has a base of 10 cm and a perpendicular height of 6 cm.<br>Work out the area of the triangle.",
+      q: "Here is a triangle." + AREA_TRI_FIG + "Work out the area of the triangle.",
       a: 30, tol: 0.001, unit: "cm²", show: "30 cm²",
       why: "Area = ½ × base × height = ½ × 10 × 6 = 30 cm²." },
     // Grade 3
@@ -95,7 +219,7 @@
       a: "The 400 g jar", w: ["The 250 g jar", "They are the same value", "You can't tell from this information"],
       why: "Cost per 100 g: 400 g jar is £3.60 ÷ 4 = 90p. 250 g jar is £2.40 ÷ 2.5 = 96p. The 400 g jar is cheaper per gram." },
     { g: 3, topic: "Angles", marks: 3, calc: false, type: "num",
-      q: "The angles in a triangle are x, 2x and 3x.<br>Work out the value of x.",
+      q: "The diagram shows a triangle." + ANGLES_TRI_FIG + "Work out the value of x.",
       a: 30, tol: 0.001, pre: "x =", unit: "°", show: "x = 30°",
       why: "Angles in a triangle add up to 180°. 6x = 180, so x = 30." },
     { g: 3, topic: "Expanding brackets", marks: 2, calc: false, type: "mc",
@@ -136,7 +260,7 @@
       a: "3x(2x + 3)", w: ["3(2x² + 3x)", "x(6x + 9)", "6x(x + 9)"],
       why: "The highest common factor of 6x² and 9x is 3x. Fully means take it all out." },
     { g: 4, topic: "Area of a circle", marks: 2, calc: true, type: "num",
-      q: "A circular pond has a diameter of 6 m.<br>Work out the area of the pond.<br>Give your answer correct to 1 decimal place.",
+      q: "A circular pond has a diameter of 6 m." + POND_FIG + "Work out the area of the pond.<br>Give your answer correct to 1 decimal place.",
       a: 28.3, tol: 0.05, unit: "m²", show: "28.3 m²",
       why: "Radius = 3 m. Area = π × 3² = 28.27… = 28.3 m². Use the radius, not the diameter." },
     // Grade 5
@@ -153,11 +277,11 @@
       a: "x = 3, y = 3.5", w: ["x = 2, y = 5", "x = 4, y = 2", "x = 3, y = 2.5"],
       why: "Add the equations: 8x = 24, so x = 3. Then 9 + 2y = 16, so y = 3.5." },
     { g: 5, topic: "Volume of a cylinder", marks: 2, calc: true, type: "num",
-      q: "A cylinder has a radius of 4 cm and a height of 10 cm.<br>Work out the volume of the cylinder.<br>Give your answer correct to 1 decimal place.",
+      q: "Here is a cylinder." + CYLINDER_FIG + "Work out the volume of the cylinder.<br>Give your answer correct to 1 decimal place.",
       a: 502.7, tol: 0.05, unit: "cm³", show: "502.7 cm³",
       why: "Volume = π r² h = π × 16 × 10 = 502.65… = 502.7 cm³." },
     { g: 5, topic: "Probability trees", marks: 3, calc: true, type: "num",
-      q: "The probability that it rains on Monday is 0.3<br>The probability that it rains on Tuesday is 0.4<br>The events are independent.<br>Work out the probability that it rains on exactly one of the two days.",
+      q: "The probability that it rains on Monday is 0.3<br>The probability that it rains on Tuesday is 0.4<br>The events are independent." + RAIN_TREE_FIG + "Work out the probability that it rains on exactly one of the two days.",
       a: 0.46, tol: 0.001, show: "0.46",
       why: "Rain Monday only: 0.3 × 0.6 = 0.18. Rain Tuesday only: 0.7 × 0.4 = 0.28. Add them: 0.46." },
     { g: 5, topic: "Inequalities", marks: 2, calc: false, type: "mc",
@@ -185,22 +309,22 @@
       a: 100, tol: 0.001, pre: "y =", show: "y = 100",
       why: "y = kx². 36 = 9k, so k = 4. When x = 5, y = 4 × 25 = 100." },
     { g: 6, topic: "Probability without replacement", marks: 3, calc: false, type: "mc",
-      q: "A bag contains 5 red counters and 3 green counters.<br>Two counters are taken at random, without replacement.<br>Work out the probability that both counters are the same colour.",
+      q: "A bag contains 5 red counters and 3 green counters.<br>Two counters are taken at random, without replacement.<br>You can use the probability tree to help you." + COUNTERS_TREE_FIG + "Work out the probability that both counters are the same colour.",
       a: "13/28", w: ["17/32", "15/56", "1/2"],
       why: "Both red: 5/8 × 4/7 = 20/56. Both green: 3/8 × 2/7 = 6/56. Total 26/56 = 13/28." },
     { g: 6, topic: "Similar shapes", marks: 3, calc: true, type: "num",
-      q: "Two cylinders, A and B, are mathematically similar.<br>Cylinder A has a height of 6 cm and a volume of 160 cm³<br>Cylinder B has a height of 9 cm.<br>Work out the volume of cylinder B.",
+      q: "Two cylinders, A and B, are mathematically similar.<br>Cylinder A has a height of 6 cm and a volume of 160 cm³<br>Cylinder B has a height of 9 cm." + SIMILAR_CYL_FIG + "Work out the volume of cylinder B.",
       a: 540, tol: 0.5, unit: "cm³", show: "540 cm³",
       why: "Length scale factor = 9 ÷ 6 = 1.5. Volume scale factor = 1.5³ = 3.375. 160 × 3.375 = 540 cm³." },
     // Grade 7
     { g: 7, topic: "Sine rule", marks: 3, calc: true, type: "num",
-      q: "In triangle PQR:<br>PQ = 9 cm, angle PRQ = 52° and angle QPR = 71°<br>Work out the length of QR.<br>Give your answer correct to 1 decimal place.",
+      q: "Here is triangle PQR." + SINE_TRI_FIG + "Work out the length of QR.<br>Give your answer correct to 1 decimal place.",
       a: 10.8, tol: 0.05, unit: "cm", show: "10.8 cm",
       why: "QR is opposite angle P and PQ is opposite angle R. QR = 9 × sin 71° ÷ sin 52° = 10.8 cm." },
     { g: 7, topic: "Cosine rule", marks: 3, calc: true, type: "num",
-      q: "A triangle has sides of 8 cm and 11 cm.<br>The angle between these two sides is 40°.<br>Work out the length of the third side.<br>Give your answer correct to 3 significant figures.",
-      a: 7.08, tol: 0.01, unit: "cm", show: "7.08 cm",
-      why: "a² = 8² + 11² − 2 × 8 × 11 × cos 40° = 50.18. a = √50.18 = 7.08 cm." },
+      q: "Here is a triangle." + COS_TRI_FIG + "Work out the value of x.<br>Give your answer correct to 3 significant figures.",
+      a: 7.08, tol: 0.01, pre: "x =", unit: "cm", show: "x = 7.08 cm",
+      why: "x² = 8² + 11² − 2 × 8 × 11 × cos 40° = 50.18. x = √50.18 = 7.08 cm." },
     { g: 7, topic: "Indices", marks: 2, calc: false, type: "mc",
       q: "Work out the value of (27/8)<sup>−2/3</sup><br>Give your answer as a fraction.",
       a: "4/9", w: ["9/4", "2/3", "−9/4"],
@@ -210,7 +334,7 @@
       a: "x = 3.14 or x = −0.64", w: ["x = 0.64 or x = −3.14", "x = 6.27 or x = −1.27", "x = 3.14 or x = 0.64"],
       why: "x = (5 ± √(25 + 32)) ÷ 4 = (5 ± √57) ÷ 4, which gives 3.14 and −0.64." },
     { g: 7, topic: "Area of a triangle (½ab sin C)", marks: 2, calc: true, type: "num",
-      q: "A triangle has two sides of length 7 cm and 10 cm.<br>The angle between them is 35°.<br>Work out the area of the triangle.<br>Give your answer correct to 1 decimal place.",
+      q: "Here is a triangle." + AREA_SIN_FIG + "Work out the area of the triangle.<br>Give your answer correct to 1 decimal place.",
       a: 20.1, tol: 0.05, unit: "cm²", show: "20.1 cm²",
       why: "Area = ½ × 7 × 10 × sin 35° = 20.1 cm²." },
     // Grade 8
@@ -223,7 +347,7 @@
       a: "7 + 4√3", w: ["7 + 2√3", "4 + 3√3", "5 + 4√3"],
       why: "(2 + √3)(2 + √3) = 4 + 2√3 + 2√3 + 3 = 7 + 4√3." },
     { g: 8, topic: "Completing the square", marks: 3, calc: false, type: "mc",
-      q: "By writing x² − 8x + 21 in the form (x − a)² + b, find the coordinates of the turning point of the graph y = x² − 8x + 21",
+      q: "By writing x² − 8x + 21 in the form (x − a)² + b, find the coordinates of the turning point T of the graph y = x² − 8x + 21" + TURNING_FIG,
       a: "(4, 5)", w: ["(−4, 5)", "(4, 21)", "(8, 21)"],
       why: "(x − 4)² = x² − 8x + 16, so x² − 8x + 21 = (x − 4)² + 5. The turning point is (4, 5)." },
     { g: 8, topic: "Composite functions", marks: 2, calc: false, type: "num",
@@ -231,7 +355,7 @@
       a: 17, tol: 0.001, show: "17",
       why: "Do f first: f(2) = 4. Then g(4) = 16 + 1 = 17." },
     { g: 8, topic: "Circle theorems", marks: 2, calc: false, type: "num",
-      q: "A, B and C are points on a circle with centre O.<br>B is on the major arc AC.<br>Angle AOC = 130°<br>Work out the size of angle ABC.",
+      q: "A, B and C are points on a circle with centre O.<br>B is on the major arc AC.<br>Angle AOC = 130°" + CIRCLE_THEOREM_FIG + "Work out the size of angle ABC.",
       a: 65, tol: 0.001, unit: "°", show: "65°",
       why: "The angle at the centre is twice the angle at the circumference. 130° ÷ 2 = 65°." },
     { g: 8, topic: "Bounds", marks: 3, calc: true, type: "num",
@@ -244,7 +368,7 @@
       a: "3/22", w: ["34/250", "15/110", "136/999"],
       why: "Let x = 0.13636… Then 100x = 13.636… Subtract: 99x = 13.5, so x = 13.5/99 = 27/198 = 3/22." },
     { g: 9, topic: "Equation of a tangent", marks: 3, calc: false, type: "mc",
-      q: "The point (4, 2) lies on the circle x² + y² = 20<br>Find the equation of the tangent to the circle at (4, 2).",
+      q: "The diagram shows the circle x² + y² = 20<br>The point (4, 2) lies on the circle." + TANGENT_FIG + "Find the equation of the tangent to the circle at (4, 2).",
       a: "y = −2x + 10", w: ["y = ½x", "y = 2x − 6", "y = −½x + 4"],
       why: "The radius to (4, 2) has gradient ½, so the tangent has gradient −2. y − 2 = −2(x − 4), so y = −2x + 10." },
     { g: 9, topic: "Non-linear simultaneous equations", marks: 5, calc: false, type: "mc",

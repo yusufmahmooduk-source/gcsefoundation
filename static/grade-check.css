@@ -54,8 +54,10 @@
 .gc-marks{font-weight:700;font-size:16px}
 .gc-q{font-weight:500;font-size:20px}
 .gc-q b{font-weight:700}
-.gc-fig{display:block;width:100%;max-width:300px;margin:14px 0 0}
+.gc-fig{display:block;width:100%;max-width:340px;margin:14px 0 6px}
 .gc-fig text{font:15px Inter,system-ui,sans-serif;fill:#14213D}
+.gc-fig text.gc-head{font-weight:700;font-size:13px}
+.gc-fig+p:not(.gc-nad),.gc-fig+br{margin-top:10px}
 .gc-nad{margin:2px 0 12px;font-size:13px;font-style:italic;color:var(--muted)}
 .gc-table{border-collapse:collapse;margin:12px 0;font-size:17px}
 .gc-table th,.gc-table td{border:1.5px solid var(--navy);padding:6px 18px;text-align:center}
