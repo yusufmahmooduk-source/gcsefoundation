@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/static/styles.css">
 <link rel="stylesheet" href="/static/grade-check.css">
 <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<script src="/static/grade-check-questions.js" defer></script>
 <script src="/static/grade-check.js" defer></script>
 </head>
 <body>
@@ -31,7 +32,8 @@
 <section id="setup" class="gc-card" aria-labelledby="setup-title">
 <p class="kicker">GCSE maths grade check</p>
 <h1 id="setup-title" class="gc-title">What grade are you really at?</h1>
-<p class="lead">Answer 10 questions. They get harder when you're right and easier when you're not, so it takes about 10 minutes.</p>
+<p class="lead">Answer 10 GCSE exam-style questions, written like the ones on AQA, Edexcel and OCR papers. They get harder when you're right and easier when you're not. It takes about 15 minutes.</p>
+<p class="small">Have a pen, paper and calculator ready, just like the real exam.</p>
 
 <form id="setup-form" novalidate>
 <fieldset class="gc-field">
@@ -54,15 +56,28 @@
 </section>
 
 <!-- Screen 2: questions -->
-<section id="quiz" class="gc-card" aria-labelledby="q-text" hidden>
+<section id="quiz" class="gc-card" aria-label="Question" hidden>
 <div class="gc-top">
 <span class="kicker" id="q-count">Question 1 of 10</span>
 <span class="kicker" id="q-tier"></span>
 </div>
 <div class="gc-bar" aria-hidden="true"><span id="q-bar"></span></div>
-<h2 id="q-text" class="gc-q" tabindex="-1"></h2>
-<p class="small">Working out on paper is fine. Calculator allowed.</p>
+<div class="gc-qhead">
+<span class="gc-paper" id="q-paper"></span>
+<span class="gc-marks" id="q-marks"></span>
+</div>
+<div id="q-text" class="gc-q" tabindex="-1"></div>
 <div class="gc-options" id="q-options"></div>
+<form id="q-form" class="gc-answer" novalidate hidden>
+<label for="q-input" class="gc-anslabel">Answer</label>
+<div class="gc-ansline">
+<span id="q-pre" class="gc-affix"></span>
+<input id="q-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+<span id="q-unit" class="gc-affix"></span>
+</div>
+<p class="err" id="q-err" role="alert" hidden></p>
+<button type="submit" class="btn btn-dark">Submit answer</button>
+</form>
 <button type="button" class="gc-skip" id="q-skip">I don't know, skip this one</button>
 </section>
 
@@ -72,10 +87,10 @@
 <h2 id="r-title" class="gc-title" tabindex="-1"></h2>
 <div class="gc-result">
 <div class="gc-big"><span>Around grade</span><b id="r-grade"></b></div>
-<div class="gc-big gc-big-light"><span>Score</span><b id="r-score"></b></div>
+<div class="gc-big gc-big-light"><span>Marks</span><b id="r-score"></b><small id="r-right"></small></div>
 </div>
 <p class="lead" id="r-msg"></p>
-<p class="small">This is a quick 10-question check, not a real exam, so treat it as a rough guide.</p>
+<p class="small">This is a quick 10-question check, not a real exam, so treat it as a rough guide. The questions are original ones written in the style of GCSE papers, not taken from real past papers.</p>
 
 <h3 class="gc-sub">Your answers</h3>
 <ol class="gc-review" id="r-review"></ol>

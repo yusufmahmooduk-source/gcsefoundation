@@ -23,7 +23,7 @@
 .gc-top{display:flex;justify-content:space-between;gap:12px}
 .gc-bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
 .gc-bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-.gc-q{margin:8px 0 0;font-family:Inter,system-ui,sans-serif;font-size:24px;line-height:1.4;font-weight:600}
+.gc-q{margin:0;font-family:Inter,system-ui,sans-serif;line-height:1.55}
 .gc-q sup,.gc-opt sup{font-size:.7em}
 .gc-card .small{margin:0}
 .gc-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -46,10 +46,33 @@
 .gc-review .rmeta{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .gc-review .rans{font-size:15px;color:var(--ink2)}
 .gc-review .rwhy{font-size:15px;color:var(--muted)}
+/* exam styling */
+.gc-qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:10px}
+.gc-paper{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.gc-paper.calc{background:#E6F4EC;color:#14613B}
+.gc-paper.nocalc{background:#FDECEC;color:#8A1C1C}
+.gc-marks{font-weight:700;font-size:16px}
+.gc-q{font-weight:500;font-size:20px}
+.gc-q b{font-weight:700}
+.gc-fig{display:block;width:100%;max-width:300px;margin:14px 0 0}
+.gc-fig text{font:15px Inter,system-ui,sans-serif;fill:#14213D}
+.gc-nad{margin:2px 0 12px;font-size:13px;font-style:italic;color:var(--muted)}
+.gc-table{border-collapse:collapse;margin:12px 0;font-size:17px}
+.gc-table th,.gc-table td{border:1.5px solid var(--navy);padding:6px 18px;text-align:center}
+.gc-table th{background:var(--bg);font-weight:600}
+.gc-answer{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.gc-anslabel{font-weight:700;font-size:15px}
+.gc-ansline{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600}
+.gc-ansline input{font:inherit;font-weight:500;width:200px;padding:10px 12px;border:0;border-bottom:2px dotted var(--navy);background:var(--bg);border-radius:8px 8px 0 0;color:var(--navy)}
+.gc-ansline input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.gc-big small{font-size:14px;color:var(--muted);margin-top:2px}
+.gc-review .rq{font-weight:500}
+.gc-review .rq .gc-fig{max-width:220px}
 @media (max-width:560px){
   .gc{padding-top:24px}
   .gc-card{padding:22px}
   .gc-title{font-size:30px}
-  .gc-q{font-size:20px}
+  .gc-q{font-size:18px}
+  .gc-ansline input{width:150px}
   .gc-pill span{min-width:130px}
 }
