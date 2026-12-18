@@ -141,6 +141,11 @@ def home():
     return send_from_directory(STATIC, "index.html")
 
 
+@app.get("/grade-check")
+def grade_check():
+    return send_from_directory(STATIC, "grade-check.html")
+
+
 @app.get("/privacy")
 def privacy():
     return send_from_directory(STATIC, "privacy.html")

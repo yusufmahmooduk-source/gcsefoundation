@@ -3,6 +3,7 @@
 Sales page with a free masterclass sign-up form. Sign-ups are saved to Postgres.
 
 - `app.py`: Flask server (pages, `/api/signup`, `/admin/signups.csv`, `/health`)
+- `static/grade-check.*`: the 10-question "what grade am I?" check at `/grade-check`
 - `static/`: the page, privacy notice, styles and form script
 - Hosted on Railway. `DATABASE_URL` comes from the Railway Postgres service.
 
