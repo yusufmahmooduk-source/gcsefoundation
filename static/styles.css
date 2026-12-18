@@ -328,3 +328,4 @@ html,body{overflow-x:clip}
 .hcta p{margin:0;color:#C9D1E3;max-width:640px}
 @media (max-width:700px){.tiers{grid-template-columns:1fr}.hcta{flex-direction:column;align-items:stretch}.hcta .btn{text-align:center}.hnum{font-size:44px}.htitle{font-size:14px}.hbrand{font-size:12px}.htier,.hgrades{font-size:10px}.hsoon{font-size:9px}.hbrand{font-size:0}.hbrand .logo{width:18px;height:18px}}
 @media (max-width:600px){nav a[href="#higher"]{display:none}}
+.tierhint{margin-top:-8px;font-size:14px;color:#C9D1E3}

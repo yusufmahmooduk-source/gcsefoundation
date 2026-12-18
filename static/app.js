@@ -179,11 +179,13 @@
     var name = document.getElementById('name').value.trim();
     var email = document.getElementById('email').value.trim();
     var year = document.getElementById('year').value;
+    var tier = document.getElementById('tier').value;
     var consent = document.getElementById('consent').checked;
 
     if (!name) return showError("Please put the student's first name.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return showError("That email doesn't look right. Please check it.");
     if (!year) return showError('Please pick a school year.');
+    if (!tier) return showError('Please pick a tier. Choose Not sure yet if you don\'t know.');
     if (!consent) return showError('A parent needs to be happy with this. Please tick the box.');
 
     setBusy(true);
@@ -191,7 +193,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name: name, email: email, year: year, consent: consent,
+        name: name, email: email, year: year, tier: tier, consent: consent,
         website: document.getElementById('website').value
       })
     })
