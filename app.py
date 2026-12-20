@@ -15,7 +15,7 @@ import time
 from collections import defaultdict, deque
 from pathlib import Path
 
-from flask import Flask, Response, abort, jsonify, request, send_from_directory
+from flask import Flask, Response, abort, jsonify, redirect, request, send_from_directory
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 BASE = Path(__file__).resolve().parent
@@ -151,8 +151,17 @@ def privacy():
     return send_from_directory(STATIC, "privacy.html")
 
 
+# Booklet files were moved into tier folders. Keep old links working.
+OLD_BOOKLET_PATHS = {
+    "booklets/MathMind-Free-Sample-Topic.pdf": "booklets/foundation/MathMind-Foundation-Free-Sample-Topic.pdf",
+    "booklets/sample-page.webp": "booklets/foundation/F01-sample-page-place-value.webp",
+}
+
+
 @app.get("/static/<path:name>")
 def static_files(name):
+    if name in OLD_BOOKLET_PATHS:
+        return redirect("/static/" + OLD_BOOKLET_PATHS[name], code=301)
     return send_from_directory(STATIC, name)
 
 

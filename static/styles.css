@@ -283,12 +283,16 @@ html,body{overflow-x:clip}
 }
 
 /* booklets */
+.setlabel{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0 -14px;font-size:14px;font-weight:600;color:var(--muted)}
+.settag{padding:4px 10px;border-radius:999px;background:var(--navy);color:var(--white);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.settag-hi{background:var(--accent);color:var(--navy)}
+.higher .setlabel{color:#C9D1E3}
 .bookgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px;margin:32px 0 36px}
 .book{margin:0}
 .book img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);box-shadow:0 6px 16px rgba(20,33,61,.10);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .book:hover img{transform:translateY(-4px) rotate(-1deg);box-shadow:0 14px 28px rgba(20,33,61,.18)}
 .book figcaption{margin-top:10px;font-size:14px;line-height:1.35;color:var(--muted)}
-.book figcaption b{display:inline-block;min-width:22px;margin-right:6px;padding:1px 6px;border-radius:6px;background:var(--navy);color:var(--white);font-size:12px;text-align:center}
+.book figcaption b{display:inline-block;min-width:28px;margin-right:6px;padding:1px 6px;border-radius:6px;background:var(--navy);color:var(--white);font-size:12px;text-align:center}
 .sample{display:flex;gap:32px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px}
 .sample img{flex:0 0 auto;width:200px;height:auto;border-radius:6px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(20,33,61,.14);transform:rotate(-2deg)}
 .sample h3{margin:0 0 8px;font-size:24px}
